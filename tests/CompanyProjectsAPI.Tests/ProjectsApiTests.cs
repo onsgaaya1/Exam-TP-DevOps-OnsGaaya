@@ -13,18 +13,20 @@ public class ProjectsApiTests : IClassFixture<WebApplicationFactory<Program>>
     {
         _client = factory.CreateClient();
     }
-
+  //Assert
     [Fact]
     public async Task Get_Health_ReturnsOkAndHealthy()
     {
         // TODO 1 : Ajouter le paramètre manquant 
-        var response = await _client.GetAsync("............");
+
+        var response = await _client.GetAsync(".....");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
-
+      //Arrange 
     [Fact]
     public async Task Get_AllTasks_ReturnsSuccess()
     {
+  
         // TODO 2 : Ajouter le paramètre manquant 
         var response = await _client.GetAsync("..............");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
@@ -46,10 +48,11 @@ public class ProjectsApiTests : IClassFixture<WebApplicationFactory<Program>>
         Assert.Equal(createdTask.Status, fetchedTask.Status);
         Assert.Equal(createdTask.Priority, fetchedTask.Priority);
     }
-
+  //Act
     [Fact]
     public async Task Get_TaskById_NonExistingId_ReturnsNotFound()
     {
+      
         var nonExistingId = 99999;
         // TODO 4 : Ajouter le paramètre manquant 
         var response = await _client.GetAsync($"............../{nonExistingId}");
